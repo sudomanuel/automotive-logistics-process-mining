@@ -1,0 +1,3 @@
+plant,country,city,latitude,longitude,production_capacity_units_year,specialization,source
+Plant Stuttgart,Germany,Stuttgart,48.7758,9.1829,180000,Sports Coupe / Luxury Sedan / Convertible,Public industry references (Statista / OICA)
+Plant Leipzig,Germany,Leipzig,51.3397,12.3731,140000,Premium SUV / Electric SUV / Performance EV,Public industry references (Statista / OICA)

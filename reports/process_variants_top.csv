@@ -1,0 +1,7 @@
+rank,variant_str,n_activities,n_cases
+1,order_created -> configuration_validated -> production_scheduled -> parts_allocated -> body_shop_started -> paint_shop_completed -> final_assembly_completed -> quality_check -> vehicle_released -> shipment_started -> dealer_delivery,11,1126
+2,order_created -> configuration_validated -> production_scheduled -> parts_allocated -> body_shop_started -> paint_shop_completed -> final_assembly_completed -> quality_check -> rework_if_needed -> vehicle_released -> shipment_started -> dealer_delivery,12,303
+3,order_created -> production_scheduled -> parts_allocated -> body_shop_started -> paint_shop_completed -> final_assembly_completed -> quality_check -> vehicle_released -> shipment_started -> dealer_delivery,10,31
+4,order_created -> configuration_validated -> production_scheduled -> parts_allocated -> body_shop_started -> paint_shop_completed -> final_assembly_completed -> quality_check -> rework_if_needed -> quality_check -> rework_if_needed -> vehicle_released -> shipment_started -> dealer_delivery,14,26
+5,order_created -> production_scheduled -> parts_allocated -> body_shop_started -> paint_shop_completed -> final_assembly_completed -> quality_check -> rework_if_needed -> vehicle_released -> shipment_started -> dealer_delivery,11,13
+6,order_created -> production_scheduled -> parts_allocated -> body_shop_started -> paint_shop_completed -> final_assembly_completed -> quality_check -> rework_if_needed -> quality_check -> rework_if_needed -> vehicle_released -> shipment_started -> dealer_delivery,13,1

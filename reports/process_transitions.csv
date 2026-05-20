@@ -1,0 +1,15 @@
+activity,next_activity,n,mean_duration_h
+body_shop_started,paint_shop_completed,1500,39.81
+final_assembly_completed,quality_check,1500,8.97
+paint_shop_completed,final_assembly_completed,1500,45.55
+shipment_started,dealer_delivery,1500,19.56
+production_scheduled,parts_allocated,1500,53.1
+parts_allocated,body_shop_started,1500,15.69
+vehicle_released,shipment_started,1500,17.4
+configuration_validated,production_scheduled,1455,31.52
+order_created,configuration_validated,1455,8.46
+quality_check,vehicle_released,1157,11.26
+quality_check,rework_if_needed,370,7.22
+rework_if_needed,vehicle_released,343,47.34
+order_created,production_scheduled,45,8.24
+rework_if_needed,quality_check,27,17.08

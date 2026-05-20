@@ -1,0 +1,7 @@
+kpi,value
+n_cases,1500.0
+mean_lead_time_days,10.86
+median_lead_time_days,10.4
+p90_lead_time_days,14.09
+delay_rate_overall,0.719
+rework_rate_overall,0.229

@@ -1,0 +1,76 @@
+name: CI — full pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  pipeline:
+    name: Run end-to-end pipeline
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: 1) Data acquisition (REST Countries API + fallback)
+        run: python -m src.data_acquisition
+
+      - name: 2) Generate calibrated event log
+        run: python -m src.data_generation
+
+      - name: 3) Preprocessing
+        run: python -m src.preprocessing
+
+      - name: 4) KPI calculation
+        run: python -m src.kpi_calculation
+
+      - name: 5) Process mining (pandas + pm4py)
+        run: python -m src.process_mining
+
+      - name: 6) Visualizations
+        run: python -m src.visualization
+
+      - name: 7) ML supplement
+        run: python -m src.modeling
+
+      - name: Sanity check — required artefacts exist
+        run: |
+          test -f data/external/market_reference.csv
+          test -f data/external/plant_reference.csv
+          test -f data/external/distance_matrix.csv
+          test -f data/raw/order_to_delivery_event_log.csv
+          test -f data/processed/order_to_delivery_processed.csv
+          test -f data/processed/order_to_delivery_cases.csv
+          test -f reports/kpi_summary.csv
+          test -f reports/process_variants_top.csv
+          test -f reports/process_transitions.csv
+          test -f reports/modeling_summary.md
+          test -f reports/figures/01_lead_time_by_activity.png
+          test -f reports/figures/08_process_transition_network.png
+          test -f reports/figures/11_feature_importance.png
+          echo "All required artefacts produced."
+
+      - name: Upload generated artefacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-outputs
+          path: |
+            data/processed/
+            reports/
+          retention-days: 14

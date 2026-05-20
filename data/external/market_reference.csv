@@ -1,0 +1,11 @@
+market,country_code,capital,region,latitude,longitude,is_eu_member,currency,population_millions,source
+Germany,DE,Berlin,Western Europe,52.52,13.4,True,EUR,83.5,REST Countries API
+Switzerland,CH,Bern,Western Europe,46.92,7.47,False,CHF,9.1,REST Countries API
+France,FR,Paris,Western Europe,48.87,2.33,True,EUR,66.4,REST Countries API
+Italy,IT,Rome,Southern Europe,41.9,12.48,True,EUR,58.9,REST Countries API
+Spain,ES,Madrid,Southern Europe,40.4,-3.68,True,EUR,49.3,REST Countries API
+UK,GB,London,Northern Europe,51.5,-0.08,False,GBP,69.3,REST Countries API
+Netherlands,NL,Amsterdam,Western Europe,52.35,4.92,True,EUR,18.1,REST Countries API
+Austria,AT,Vienna,Central Europe,48.2,16.37,True,EUR,9.2,REST Countries API
+Belgium,BE,Brussels,Western Europe,50.83,4.33,True,EUR,11.8,REST Countries API
+Poland,PL,Warsaw,Central Europe,52.25,21.0,True,PLN,37.4,REST Countries API
